@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VAMI STUDIO — AI-анимация для образования</title>
+<meta name="description" content="VAMI STUDIO — образовательные мультфильмы и приложения под ключ: химия, биология, физика, языки. Озвучка, монтаж, расчёт цены онлайн.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VAMI STUDIO — AI-анимация для образования">
+<meta property="og:description" content="Образовательные мультфильмы и приложения под ключ. Озвучка, монтаж, расчёт цены онлайн.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6B5CE7;--teal:#2DD4BF;--dark:#0D0D0D;--card:rgba(255,255,255,0.03);--border:rgba(107,92,231,0.2)}
+body{background:var(--dark);color:#fff;font-family:'Onest',system-ui,sans-serif;overflow-x:hidden}
+html{scroll-behavior:smooth}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;cursor:pointer}
+.nav-logo img{width:32px;height:32px;object-fit:contain}
+.nav-logo span{font-weight:700;font-size:0.95rem;letter-spacing:1px}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:0.85rem;font-weight:600;cursor:pointer;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-cta{background:var(--purple);color:#fff;border:none;padding:0.55rem 1.2rem;border-radius:8px;font-family:'Onest',system-ui,sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.burger span{width:22px;height:2px;background:#fff;border-radius:2px}
+.mobile-menu{position:fixed;top:57px;left:0;right:0;background:rgba(13,13,13,0.98);z-index:199;padding:1rem 1.5rem;display:none;flex-direction:column;border-bottom:1px solid rgba(255,255,255,0.07)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:1rem;font-weight:600;padding:0.9rem 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:57px}
+.page.active{display:block}
+
+/* HERO */
+.hero{position:relative;height:calc(100vh - 57px);display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:1}
+.hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero-bg video{position:absolute;inset:0}
+.hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(13,13,13,0.92) 40%,rgba(13,13,13,0.3) 100%)}
+.hero-content{position:relative;z-index:3;padding:0 3rem;max-width:580px}
+.hero-tag{display:inline-block;background:rgba(107,92,231,0.15);border:1px solid rgba(107,92,231,0.4);color:var(--teal);padding:0.35rem 1rem;border-radius:20px;font-size:0.8rem;font-weight:700;margin-bottom:1.2rem;letter-spacing:1px}
+.hero-content h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:0.8rem}
+.hero-content h1 span{color:var(--purple)}
+.hero-sub{font-size:0.95rem;color:rgba(255,255,255,0.65);margin-bottom:0.4rem}
+.hero-sub2{font-size:0.82rem;color:rgba(255,255,255,0.38);margin-bottom:1.2rem}
+.hero-stats{display:flex;gap:2rem;margin-bottom:1.5rem}
+.stat-num{font-size:1.6rem;font-weight:900;color:var(--teal)}
+.stat-label{font-size:0.68rem;color:rgba(255,255,255,0.42)}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn-primary{background:var(--purple);color:#fff;border:none;padding:0.82rem 1.6rem;border-radius:10px;font-family:'Onest',system-ui,sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:transform 0.2s}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--teal);border:2px solid var(--teal);padding:0.82rem 1.6rem;border-radius:10px;font-family:'Onest',system-ui,sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer}
+
+/* SECTIONS */
+.section{padding:4.5rem 3rem}
+.section-inner{max-width:1150px;margin:0 auto}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;margin-bottom:0.4rem}
+.section-title span{color:var(--purple)}
+.section-sub{color:rgba(255,255,255,0.42);margin-bottom:2.2rem;font-size:0.88rem}
+
+/* SUBJECTS */
+.subjects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.subject-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem;text-align:center;cursor:pointer;transition:all 0.3s}
+.subject-card:hover{border-color:var(--purple);transform:translateY(-3px);background:rgba(107,92,231,0.08)}
+.subject-icon{font-size:2rem;margin-bottom:0.5rem}
+.subject-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.2rem}
+.subject-card p{font-size:0.74rem;color:rgba(255,255,255,0.42)}
+
+/* AUDIENCE */
+.audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.aud-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:13px;padding:1.4rem;text-align:center}
+.aud-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.aud-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.2rem}
+.aud-card p{font-size:0.74rem;color:rgba(255,255,255,0.42)}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:1.8rem}
+.step{padding:1.6rem;background:var(--card);border-radius:13px;border:1px solid rgba(255,255,255,0.07)}
+.step-num{font-size:2.5rem;font-weight:900;color:rgba(107,92,231,0.2);line-height:1}
+.step h3{font-size:0.95rem;font-weight:700;margin:0.4rem 0}
+.step p{color:rgba(255,255,255,0.45);font-size:0.82rem}
+
+/* CTA STRIP */
+.cta-strip{background:rgba(107,92,231,0.07);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 3rem;text-align:center}
+.cta-strip h2{font-size:1.8rem;font-weight:900;margin-bottom:0.5rem}
+.cta-strip p{color:rgba(255,255,255,0.45);margin-bottom:1.6rem}
+
+/* PRICES */
+.calc-wrap{max-width:800px;margin:0 auto 3.5rem;background:rgba(107,92,231,0.06);border:1px solid var(--border);border-radius:18px;padding:2.2rem}
+.calc-title{font-size:1.2rem;font-weight:900;margin-bottom:1.8rem}
+.calc-title span{color:var(--purple)}
+.calc-row{margin-bottom:1.6rem}
+.calc-label{font-size:0.83rem;color:rgba(255,255,255,0.5);margin-bottom:0.5rem;font-weight:600}
+.calc-label b{color:#fff;font-size:0.95rem}
+.type-btns{display:flex;gap:0.5rem;flex-wrap:wrap}
+.type-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:0.45rem 0.9rem;border-radius:8px;font-family:'Onest',system-ui,sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.type-btn.active{background:rgba(107,92,231,0.2);border-color:var(--purple);color:#fff}
+input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;background:rgba(255,255,255,0.1);outline:none;cursor:pointer;margin-top:0.4rem}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--purple);cursor:pointer}
+.slider-labels{display:flex;justify-content:space-between;color:rgba(255,255,255,0.28);font-size:0.7rem;margin-top:0.3rem}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.option-check{display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:0.6rem 0.9rem;cursor:pointer;transition:all 0.2s}
+.option-check:hover{border-color:var(--purple)}
+.option-check.checked{border-color:var(--purple);background:rgba(107,92,231,0.07)}
+.check-box{width:16px;height:16px;border:2px solid rgba(255,255,255,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.65rem;transition:all 0.2s}
+.option-check.checked .check-box{background:var(--purple);border-color:var(--purple);color:#fff}
+.option-name{font-size:0.83rem;font-weight:600}
+.option-price{font-size:0.7rem;color:var(--teal)}
+.calc-result{background:rgba(13,13,13,0.7);border:1px solid var(--purple);border-radius:13px;padding:1.3rem 1.8rem;display:flex;justify-content:space-between;align-items:center;margin-top:1.3rem;gap:1rem}
+.result-label{font-size:0.82rem;color:rgba(255,255,255,0.42)}
+.result-price{font-size:2rem;font-weight:900;color:var(--teal)}
+.result-note{font-size:0.68rem;color:rgba(255,255,255,0.28);margin-top:0.15rem}
+.calc-cta{background:var(--purple);color:#fff;border:none;padding:0.8rem 1.5rem;border-radius:9px;font-family:'Onest',system-ui,sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:950px;margin:0 auto}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:1.8rem;position:relative;transition:transform 0.3s}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.popular{border-color:var(--purple)}
+.popular-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;font-size:0.68rem;font-weight:700;padding:0.2rem 0.9rem;border-radius:20px;white-space:nowrap}
+.price-card h3{font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+.price{font-size:1.8rem;font-weight:900;color:var(--teal);margin:0.6rem 0}
+.price span{font-size:0.82rem;color:rgba(255,255,255,0.38);font-weight:400}
+.price-features{list-style:none;margin:0.9rem 0 1.3rem}
+.price-features li{font-size:0.8rem;color:rgba(255,255,255,0.55);padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:0.4rem}
+.price-features li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0}
+.price-btn{width:100%;background:transparent;border:1px solid var(--purple);color:var(--purple);padding:0.65rem;border-radius:9px;font-family:'Onest',system-ui,sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.price-card.popular .price-btn{background:var(--purple);color:#fff}
+.price-btn:hover{background:var(--purple);color:#fff}
+
+/* PORTFOLIO */
+.portfolio-tabs{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.ptab{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);padding:0.4rem 1rem;border-radius:20px;font-family:'Onest',system-ui,sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.ptab.active,.ptab:hover{background:rgba(107,92,231,0.18);border-color:var(--purple);color:#fff}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.portfolio-item{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:all 0.3s;cursor:pointer}
+.portfolio-item:hover{transform:translateY(-4px);border-color:var(--purple)}
+.video-thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-thumb::after{content:'';position:absolute;inset:0;background:rgba(13,13,13,0.25);transition:background 0.3s}
+.portfolio-item:hover .video-thumb::after{background:rgba(13,13,13,0.1)}
+.play-btn{position:relative;z-index:2;width:46px;height:46px;background:rgba(107,92,231,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:transform 0.2s;backdrop-filter:blur(4px)}
+.portfolio-item:hover .play-btn{transform:scale(1.12)}
+.thumb-label{position:absolute;bottom:0.5rem;left:0.6rem;z-index:2;background:rgba(13,13,13,0.75);padding:0.18rem 0.5rem;border-radius:5px;font-size:0.68rem;color:var(--teal);font-weight:700}
+.portfolio-info{padding:0.9rem 1.1rem}
+.portfolio-info h3{font-size:0.88rem;font-weight:700;margin-bottom:0.25rem}
+.portfolio-info p{font-size:0.76rem;color:rgba(255,255,255,0.42)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal-wrap{position:relative;max-width:540px;width:100%}
+.modal-close{position:absolute;top:-14px;right:-14px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
+.modal-box{background:#111;border:1px solid rgba(107,92,231,0.35);border-radius:18px;overflow:hidden;animation:mIn 0.28s ease}
+@keyframes mIn{from{transform:scale(0.93);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.modal-body{padding:1.4rem}
+.modal-tag{font-size:0.72rem;color:var(--teal);font-weight:700;margin-bottom:0.4rem}
+.modal-title{font-size:1.15rem;font-weight:900;margin-bottom:0.4rem}
+.modal-desc{font-size:0.84rem;color:rgba(255,255,255,0.52);margin-bottom:1.3rem;line-height:1.55}
+.modal-btns{display:flex;gap:0.6rem;flex-wrap:wrap}
+.modal-btn{flex:1;min-width:120px;padding:0.7rem 0.8rem;border-radius:9px;font-family:'Onest',system-ui,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;border:none;transition:opacity 0.2s}
+.modal-btn:hover{opacity:0.85}
+.modal-btn.tg{background:var(--purple);color:#fff}
+.modal-btn.ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff}
+.modal-btn.order{background:var(--teal);color:#111}
+
+/* REVIEWS */
+.kwork-link{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:13px;padding:1.1rem 1.4rem;text-decoration:none;color:#fff;transition:all 0.3s;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto}
+.kwork-link:hover{border-color:var(--purple);transform:translateY(-2px)}
+.reviews-stats{display:flex;justify-content:center;gap:3rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.r-stat-num{font-size:2.2rem;font-weight:900;color:var(--teal);text-align:center}
+.r-stat-label{font-size:0.75rem;color:rgba(255,255,255,0.42);text-align:center}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;max-width:1100px;margin:0 auto}
+.review-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:13px;padding:1.3rem;transition:border-color 0.3s}
+.review-card:hover{border-color:var(--teal)}
+.stars{color:#FFD700;font-size:0.88rem;margin-bottom:0.7rem}
+.review-text{color:rgba(255,255,255,0.65);font-size:0.83rem;line-height:1.6;margin-bottom:0.8rem;font-style:italic}
+.review-author{color:var(--teal);font-weight:700;font-size:0.78rem}
+.review-type{font-size:0.7rem;color:rgba(255,255,255,0.28);margin-top:0.12rem}
+
+/* CONTACTS */
+.contacts-inner{max-width:640px;margin:0 auto}
+.contact-cards{display:flex;flex-direction:column;gap:0.9rem;margin-bottom:2.2rem}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.2rem 1.6rem;display:flex;align-items:center;gap:1.2rem;cursor:pointer;transition:all 0.3s;text-decoration:none;color:#fff}
+.contact-card:hover{border-color:var(--purple);transform:translateX(5px)}
+.contact-icon{font-size:1.8rem;flex-shrink:0}
+.contact-info h3{font-size:0.92rem;font-weight:700;margin-bottom:0.15rem}
+.contact-info p{font-size:0.78rem;color:rgba(255,255,255,0.42)}
+.contact-arrow{margin-left:auto;color:var(--purple)}
+.contact-form{background:rgba(107,92,231,0.05);border:1px solid var(--border);border-radius:15px;padding:1.8rem}
+.contact-form h3{font-size:1.05rem;font-weight:700;margin-bottom:1.3rem}
+.form-row{margin-bottom:0.85rem}
+.form-row label{display:block;font-size:0.78rem;color:rgba(255,255,255,0.42);margin-bottom:0.32rem;font-weight:600}
+.form-row input,.form-row textarea,.form-row select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:0.65rem 0.85rem;color:#fff;font-family:'Onest',system-ui,sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.2s}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--purple)}
+.form-row textarea{height:85px;resize:none}
+.form-row select option{background:#111}
+.form-submit{width:100%;background:var(--purple);color:#fff;border:none;padding:0.9rem;border-radius:9px;font-family:'Onest',system-ui,sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;margin-top:0.3rem;transition:opacity 0.2s}
+.form-submit:hover{opacity:0.88}
+.form-submit:disabled{opacity:0.5;cursor:not-allowed}
+
+footer{padding:1.6rem 2.5rem;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.25);font-size:0.78rem}
+
+
+/* SWITCHERS */
+.nav-right{display:flex;align-items:center;gap:0.8rem}
+.switchers{display:flex;gap:0.5rem}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,0.14);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:none;color:rgba(255,255,255,0.55);font-family:inherit;font-size:0.74rem;font-weight:700;padding:0.38rem 0.6rem;cursor:pointer;min-width:34px}
+.seg button.on{background:var(--purple);color:#fff}
+.mobile-menu .switchers{padding:1rem 0 0.4rem}
+.m{font:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* MODAL MEDIA / PREVIEWS */
+.modal-media{position:relative;aspect-ratio:16/9;background:#000}
+.modal-media.vertical{aspect-ratio:auto;height:min(70vh,560px)}
+.modal-media .modal-img,.modal-media iframe,.modal-media video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;aspect-ratio:auto}
+.modal-media.vertical video{object-fit:contain}
+.video-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* APPS */
+.app-sub{max-width:640px;margin:0 auto 2.4rem;text-align:center;color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.6}
+.phones{position:relative;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.2rem 0.2rem 1.4rem}
+.phones::before{content:'';position:absolute;inset:10% 4%;background:radial-gradient(ellipse at center,rgba(107,92,231,0.32) 0%,rgba(45,212,191,0.12) 50%,transparent 75%);filter:blur(32px);z-index:0;pointer-events:none;animation:promoGlow 5s ease-in-out infinite alternate}
+.phone{position:relative;z-index:1;flex:0 0 min(208px,62vw);scroll-snap-align:center}
+.phone-frame{position:relative;border:2px solid rgba(107,92,231,0.45);border-radius:26px;overflow:hidden;background:#111;box-shadow:0 12px 30px rgba(0,0,0,0.45),0 0 24px rgba(107,92,231,0.2);animation:promoFloat 5.5s ease-in-out infinite;transition:border-color 0.3s,box-shadow 0.3s}
+.phone:nth-child(even) .phone-frame{animation-delay:-2.7s}
+.phone:nth-child(3n) .phone-frame{animation-delay:-1.4s}
+.phone-frame:hover{border-color:rgba(107,92,231,0.85);box-shadow:0 16px 36px rgba(0,0,0,0.55),0 0 34px rgba(45,212,191,0.28)}
+.phone-expand{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:rgba(13,13,13,0.72);border:1px solid rgba(255,255,255,0.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.9rem;pointer-events:none;backdrop-filter:blur(4px)}
+.phone-frame img{display:block;width:100%;height:auto;aspect-ratio:588/1145}
+.phone h3{font-size:0.9rem;font-weight:700;margin:0.8rem 0 0.15rem}
+.phone p{font-size:0.76rem;color:rgba(255,255,255,0.45);line-height:1.5}
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-top:1.6rem}
+.inc{display:flex;gap:0.7rem;align-items:flex-start;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:0.9rem 1rem;font-size:0.86rem;color:rgba(255,255,255,0.72);line-height:1.45}
+.phone-frame video{display:block;width:100%;height:auto;aspect-ratio:588/1280;object-fit:cover;background:#000}
+.inc::before{content:'✓';color:var(--teal);font-weight:900;flex-shrink:0}
+.app-promo{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
+.app-promo p{color:rgba(255,255,255,0.55);font-size:0.92rem;line-height:1.6;margin:0.6rem 0 1.4rem;max-width:480px}
+.promo-phones{position:relative;display:flex;gap:0.7rem;justify-content:center;padding:0.8rem 0}
+.promo-phones::before{content:'';position:absolute;inset:8% 6%;background:radial-gradient(circle,rgba(107,92,231,0.38) 0%,rgba(45,212,191,0.15) 48%,transparent 72%);filter:blur(28px);z-index:0;pointer-events:none;animation:promoGlow 5s ease-in-out infinite alternate}
+.promo-phones img{position:relative;z-index:1;width:min(130px,28vw);height:auto;border-radius:18px;border:2px solid rgba(107,92,231,0.45);display:block;aspect-ratio:588/1145;object-fit:cover;box-shadow:0 12px 28px rgba(0,0,0,0.45);animation:promoFloat 5.5s ease-in-out infinite}
+.promo-phones img:nth-child(2){animation-name:promoFloatMid;animation-delay:-1.8s}
+.promo-phones img:nth-child(3){animation-delay:-3.4s}
+@keyframes promoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes promoFloatMid{0%,100%{transform:translateY(-14px)}50%{transform:translateY(-22px)}}
+@keyframes promoGlow{0%{opacity:0.65;transform:scale(0.96)}100%{opacity:1;transform:scale(1.06)}}
+.app-banner{max-width:950px;margin:2.2rem auto 0;background:rgba(45,212,191,0.05);border:1px solid rgba(45,212,191,0.25);border-radius:15px;padding:1.4rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
+.app-banner h3{font-size:1.05rem;font-weight:700;margin-bottom:0.25rem}
+.app-banner p{font-size:0.82rem;color:rgba(255,255,255,0.5)}
+@media(min-width:1000px){.phones{overflow:visible;justify-content:center}.phone{flex:1 1 0;min-width:0;max-width:208px}}
+@media(max-width:1100px){.nav-right .nav-cta{display:none}.nav-links{gap:1.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:0.8rem 1.2rem}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-content{padding:0 1.2rem;max-width:100%}
+  .hero-content h1{font-size:1.65rem}
+  .hero-overlay{background:rgba(13,13,13,0.75)}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-secondary{text-align:center}
+  .section{padding:3rem 1.2rem}
+  .subjects-grid{grid-template-columns:repeat(2,1fr);gap:0.8rem}
+  .audience-grid{grid-template-columns:repeat(2,1fr);gap:0.8rem}
+  .steps{grid-template-columns:1fr;gap:0.8rem}
+  .cta-strip{padding:2.5rem 1.2rem}
+  .calc-wrap{padding:1.4rem 1.1rem}
+  .options-grid{grid-template-columns:1fr}
+  .calc-result{flex-direction:column;text-align:center}
+  .price-cards{grid-template-columns:1fr;max-width:100%}
+  .portfolio-grid{grid-template-columns:1fr 1fr;gap:0.7rem}
+  .portfolio-tabs{gap:0.4rem}
+  .ptab{font-size:0.74rem;padding:0.35rem 0.8rem}
+  .reviews-grid{grid-template-columns:1fr;max-width:100%}
+  .reviews-stats{gap:1.5rem}
+  .modal-btns{flex-direction:column}
+  footer{flex-direction:column;gap:0.3rem;text-align:center;padding:1.2rem}
+  .nav-right .seg.cur{display:none}
+  .inc-grid{grid-template-columns:1fr}
+  .app-promo{grid-template-columns:1fr;gap:1rem}
+  .app-banner{flex-direction:column;text-align:center}
+}
+@media(max-width:400px){
+  .portfolio-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <img src="img/logo.webp" alt="VAMI STUDIO" style="width:32px;height:32px;object-fit:contain;border-radius:50%;background:#111;padding:2px">
+    <span>VAMI STUDIO</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="showPage('home');return false" id="nav-home" class="active">Главная</a></li>
+    <li><a href="#prices" onclick="showPage('prices');return false" id="nav-prices">Цены</a></li>
+    <li><a href="#portfolio" onclick="showPage('portfolio');return false" id="nav-portfolio">Портфолио</a></li>
+    <li><a href="#apps" onclick="showPage('apps');return false" id="nav-apps">Приложения</a></li>
+    <li><a href="#reviews" onclick="showPage('reviews');return false" id="nav-reviews">Отзывы</a></li>
+    <li><a href="#contacts" onclick="showPage('contacts');return false" id="nav-contacts">Контакты</a></li>
+  </ul>
+  <div class="nav-right">
+  <button class="nav-cta" onclick="showPage('contacts')">Написать →</button>
+  <div class="switchers">
+    <div class="seg" role="group" aria-label="Language"><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div>
+    <div class="seg cur" role="group" aria-label="Currency"><button class="cur-btn" data-cur="RUB" onclick="setCur('RUB')">₽</button><button class="cur-btn" data-cur="USD" onclick="setCur('USD')">$</button></div>
+  </div>
+  <div class="burger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="showPage('home');return false">Главная</a>
+  <a href="#prices" onclick="showPage('prices');return false">Цены</a>
+  <a href="#portfolio" onclick="showPage('portfolio');return false">Портфолио</a>
+  <a href="#apps" onclick="showPage('apps');return false">Приложения</a>
+  <a href="#reviews" onclick="showPage('reviews');return false">Отзывы</a>
+  <a href="#contacts" onclick="showPage('contacts');return false">Контакты</a>
+  <div class="switchers">
+    <div class="seg" role="group" aria-label="Language"><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div>
+    <div class="seg cur" role="group" aria-label="Currency"><button class="cur-btn" data-cur="RUB" onclick="setCur('RUB')">₽</button><button class="cur-btn" data-cur="USD" onclick="setCur('USD')">$</button></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg">
+      <img src="img/hero.webp" alt="VAMI mascot" fetchpriority="high">
+      <video id="heroVid" muted playsinline preload="auto" poster="img/hero.webp" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🎓 AI-анимация для образования</div>
+      <h1>Объясняем <span>любой предмет</span> через мультфильм</h1>
+      <div class="hero-sub">Химия · Биология · Физика · История · Языки и другие</div>
+      <div class="hero-sub2">Ребёнок запомнит урок через анимацию лучше, чем через учебник</div>
+      <div class="hero-stats">
+        <div><div class="stat-num">100+</div><div class="stat-label">проектов</div></div>
+        <div><div class="stat-num">1.5</div><div class="stat-label">года опыта</div></div>
+        <div><div class="stat-num">5+</div><div class="stat-label">стран</div></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('prices')">Рассчитать цену →</button>
+        <button class="btn-secondary" onclick="showPage('portfolio')">Смотреть работы</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:rgba(107,92,231,0.04);border-top:1px solid rgba(107,92,231,0.1)">
+    <div class="section-inner">
+      <div class="section-title">Какой <span>предмет</span> объясняем?</div>
+      <div class="section-sub">Любая тема школьной программы — в увлекательном мультфильме</div>
+      <div class="subjects-grid">
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">⚗️</div><h3>Химия</h3><p>Реакции, опыты, элементы</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">🧬</div><h3>Биология</h3><p>Клетки, организмы, иммунитет</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">⚡</div><h3>Физика</h3><p>Электричество, гравитация, силы</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">🌍</div><h3>География</h3><p>Рельеф, климат, страны</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">📖</div><h3>История</h3><p>События, личности, эпохи</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">🔤</div><h3>Языки</h3><p>Алфавит, грамматика, слова</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">👥</div><h3>Обществознание</h3><p>Общество, право, человек</p></div>
+        <div class="subject-card" onclick="showPage('portfolio')"><div class="subject-icon">🏅</div><h3>Спорт и ЗОЖ</h3><p>Правила игр, здоровье</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-title">Для кого мы <span data-k="for_whom_work">работаем</span></div>
+      <div class="section-sub">Создаём контент для всех участников образовательного процесса</div>
+      <div class="audience-grid">
+        <div class="aud-card"><div class="aud-icon">🏫</div><h3>Школы</h3><p>Серии уроков по программе</p></div>
+        <div class="aud-card"><div class="aud-icon">👨‍🏫</div><h3>Репетиторы</h3><p>Разовые ролики по темам</p></div>
+        <div class="aud-card"><div class="aud-icon">💻</div><h3>Онлайн-курсы</h3><p>Анимация для платформ</p></div>
+        <div class="aud-card"><div class="aud-icon">👨‍👩‍👧</div><h3>Родители</h3><p>Объяснить тему ребёнку</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:rgba(45,212,191,0.03);border-top:1px solid rgba(45,212,191,0.08)">
+    <div class="section-inner">
+      <div class="section-title" style="text-align:center">Как мы <span>работаем</span></div>
+      <div class="section-sub" style="text-align:center">Три шага — и ваш мультфильм готов</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><h3>Обсуждаем тему</h3><p>Называете предмет и тему. Мы предлагаем концепцию и сценарий.</p></div>
+        <div class="step"><div class="step-num">02</div><h3>Создаём анимацию</h3><p>Уникальные персонажи, понятные объяснения, озвучка и музыка.</p></div>
+        <div class="step"><div class="step-num">03</div><h3>Получаете ролик</h3><p>Готовый мультфильм в нужном формате. Правки включены.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="border-top:1px solid rgba(107,92,231,0.1)">
+    <div class="section-inner app-promo">
+      <div>
+        <div class="section-title">Нужно больше, чем ролик?</div>
+        <p>Сделаем игровое мини-приложение под ключ: темы-планеты, награды, магазин и отчёт для родителей. Пример — Twinkle, английский для малышей.</p>
+        <button class="btn-primary" onclick="showPage('apps')">Смотреть пример →</button>
+      </div>
+      <div class="promo-phones" aria-hidden="true">
+        <img src="img/app/twinkle-map.webp" alt="" loading="lazy">
+        <img src="img/app/twinkle-shop.webp" alt="" loading="lazy">
+        <img src="img/app/twinkle-parents.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <h2>Готовы объяснить <span style="color:var(--purple)">любую тему?</span></h2>
+    <p>Рассчитайте стоимость или напишите нам — ответим за 5 минут</p>
+    <button class="btn-primary" onclick="showPage('prices')">Рассчитать цену →</button>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- APPS -->
+<div id="page-apps" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div class="section-title">Приложение <span>под ключ</span></div>
+      </div>
+      <p class="app-sub">Не просто ролик, а игра, в которой ребёнок учится каждый день: проходит темы, получает награды, а родители видят прогресс.</p>
+      <div style="text-align:center;margin-bottom:1.6rem">
+        <div class="section-title" style="font-size:1.3rem">Пример: Twinkle</div>
+        <div class="section-sub" style="margin-bottom:1rem">Английский для дошкольников. Ниже — экраны приложения.</div>
+        <a class="btn-primary" href="https://t.me/EaseUpEnglish_bot" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Открыть Twinkle в Telegram →</a>
+      </div>
+      <div class="phones">
+        <div class="phone"><div class="phone-frame"><img src="img/app/twinkle-map.webp" alt="Twinkle: map of topic planets" loading="lazy"></div><h3>Карта</h3><p>Темы-планеты и задание дня</p></div>
+        <div class="phone"><div class="phone-frame"><img src="img/app/twinkle-rocket.webp" alt="Twinkle: rocket building screen" loading="lazy"></div><h3>Ракета</h3><p>Ракету собирают из деталей за звёзды</p></div>
+        <div class="phone"><div class="phone-frame"><img src="img/app/twinkle-shop.webp" alt="Twinkle: shop screen" loading="lazy"></div><h3>Магазин</h3><p>Сундуки, площадки и наклейки за звёзды</p></div>
+        <div class="phone"><div class="phone-frame"><img src="img/app/twinkle-awards.webp" alt="Twinkle: ranks and streaks" loading="lazy"></div><h3>Награды</h3><p>Звания, серии дней и медали</p></div>
+        <div class="phone"><div class="phone-frame"><img src="img/app/twinkle-parents.webp" alt="Twinkle: parent report" loading="lazy"></div><h3>Родителям</h3><p>Отчёт по каждой теме</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="padding-top:3rem;padding-bottom:3rem;background:rgba(107,92,231,0.04);border-top:1px solid rgba(107,92,231,0.1)">
+    <div class="section-inner">
+      <div class="section-title" style="text-align:center">Что входит</div>
+      <div class="inc-grid">
+        <div class="inc">Идея и игровая механика под вашу тему и возраст</div>
+        <div class="inc">Персонаж-проводник и визуальный стиль</div>
+        <div class="inc">Уроки, задания и озвучка</div>
+        <div class="inc">Разработка и запуск мини-приложения</div>
+        <div class="inc">Звёзды, звания, награды и магазин</div>
+        <div class="inc">Отчёт для родителей и доработки после запуска</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip">
+    <h2>Обсудим ваше приложение</h2>
+    <p>Стоимость зависит от числа тем и механик. Назовите тему и возраст — пришлём оценку и сроки.</p>
+    <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="askApp()">Обсудить приложение →</button>
+    </div>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- PRICES -->
+<div id="page-prices" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="section-title">Калькулятор <span>цены</span></div>
+        <div class="section-sub">Выберите параметры — получите ориентировочную стоимость</div>
+      </div>
+      <div class="calc-wrap">
+        <div class="calc-title">🧮 Рассчитать <span>стоимость</span></div>
+        <div class="calc-row">
+          <div class="calc-label">Формат</div>
+          <div class="type-btns">
+            <button class="type-btn active" data-type="single" onclick="selectType(this)">📹 Разовый урок</button>
+            <button class="type-btn" data-type="series" onclick="selectType(this)">📚 Серия уроков</button>
+            <button class="type-btn" data-type="course" onclick="selectType(this)">🎓 Полный курс</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-label">Длительность: <b id="durVal">2 мин</b></div>
+          <input type="range" id="durSlider" min="0.5" max="10" step="0.5" value="2" oninput="updateCalc()">
+          <div class="slider-labels"><span>30 сек</span><span>3 мин</span><span>5 мин</span><span>10 мин</span></div>
+        </div>
+        <div class="calc-row" id="episodesRow" style="display:none">
+          <div class="calc-label">Эпизодов: <b id="epVal">3</b></div>
+          <input type="range" id="epSlider" min="2" max="20" step="1" value="3" oninput="updateCalc()">
+          <div class="slider-labels"><span>2</span><span>5</span><span>10</span><span>20</span></div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-label">Опции</div>
+          <div class="options-grid">
+            <div class="option-check checked" onclick="toggleOption(this)" data-price="2000" data-type="fixed"><div class="check-box">✓</div><div><div class="option-name">Разработка героев</div><div class="option-price" data-rub="2000"></div></div></div>
+            <div class="option-check checked" onclick="toggleOption(this)" data-price="1500" data-type="per-min"><div class="check-box">✓</div><div><div class="option-name">AI-озвучка</div><div class="option-price" data-rub="1500" data-unit="1"></div></div></div>
+            <div class="option-check checked" onclick="toggleOption(this)" data-price="1000" data-type="fixed"><div class="check-box">✓</div><div><div class="option-name">Звуковые эффекты</div><div class="option-price" data-rub="1000"></div></div></div>
+            <div class="option-check checked" onclick="toggleOption(this)" data-price="800" data-type="per-min"><div class="check-box">✓</div><div><div class="option-name">Монтаж и переходы</div><div class="option-price" data-rub="800" data-unit="1"></div></div></div>
+            <div class="option-check" onclick="toggleOption(this)" data-price="1000" data-type="fixed"><div class="check-box"></div><div><div class="option-name">Апскейл 4K</div><div class="option-price" data-rub="1000"></div></div></div>
+            <div class="option-check" onclick="toggleOption(this)" data-price="2500" data-type="fixed"><div class="check-box"></div><div><div class="option-name">Сценарий с нуля</div><div class="option-price" data-rub="2500"></div></div></div>
+            <div class="option-check" onclick="toggleOption(this)" data-price="3000" data-type="fixed"><div class="check-box"></div><div><div class="option-name">Срочность (до 3 дней)</div><div class="option-price" data-rub="3000"></div></div></div>
+            <div class="option-check" onclick="toggleOption(this)" data-price="1500" data-type="fixed"><div class="check-box"></div><div><div class="option-name">Субтитры</div><div class="option-price" data-rub="1500"></div></div></div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <div class="result-label">Ориентировочная стоимость</div>
+            <div class="result-price" id="resultPrice"></div>
+            <div class="result-note">Точная цена — после обсуждения проекта</div>
+            <div id="discountNote" style="font-size:0.78rem;color:var(--teal);margin-top:0.3rem;font-weight:700"></div>
+          </div>
+          <button class="calc-cta" onclick="showPage('contacts')">Обсудить →</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-title">Готовые <span>пакеты</span></div>
+        <div class="section-sub" style="margin-bottom:1.8rem">Фиксированные пакеты для быстрого старта</div>
+      </div>
+      <div class="price-cards">
+        <div class="price-card"><h3>Разовый урок</h3><div class="price"><b class="m" data-rub="8000"></b> <span>/ ролик</span></div><ul class="price-features"><li>До 1 минуты</li><li>1 тема</li><li>AI-озвучка</li><li>Звуковые эффекты</li><li>1 правка</li></ul><button class="price-btn" onclick="showPage('contacts')">Заказать</button></div>
+        <div class="price-card popular"><div class="popular-badge">🔥 Популярный</div><h3>Серия уроков</h3><div style="font-size:0.78rem;color:var(--teal);font-weight:700;margin-bottom:0.4rem">Скидка 10%</div><div class="price"><b class="m" data-rub="25000"></b> <span>/ 3 ролика</span></div><ul class="price-features"><li>3 ролика по 2-3 мин</li><li>Единые персонажи</li><li>AI-озвучка</li><li>Звуковые эффекты</li><li>Монтаж</li><li>3 правки каждый</li></ul><button class="price-btn" onclick="showPage('contacts')">Заказать</button></div>
+        <div class="price-card"><div style="font-size:0.78rem;color:var(--teal);font-weight:700;margin-bottom:0.4rem">Скидка 15%</div><h3>Полный курс</h3><div class="price"><b class="m" data-rub="60000"></b> <span>/ 8+ роликов</span></div><ul class="price-features"><li>8+ эпизодов</li><li>Уникальные герои</li><li>Сценарий с нуля</li><li>Озвучка + музыка</li><li>Апскейл 4K</li><li>Безлимит правок</li></ul><button class="price-btn" onclick="showPage('contacts')">Заказать</button></div>
+      </div>
+      <div class="app-banner">
+        <div><h3>Нужно приложение, а не ролик?</h3><p>Разработка под ключ. Цена — после брифа.</p></div>
+        <button class="btn-secondary" onclick="showPage('apps')">Подробнее →</button>
+      </div>
+    </div>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="page-portfolio" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-title">Наши <span>работы</span></div>
+        <div class="section-sub">Нажмите на карточку — узнайте подробнее</div>
+      </div>
+      <div class="portfolio-tabs">
+        <button class="ptab active" onclick="filterP('all',this)">Все работы</button>
+        <button class="ptab" onclick="filterP('lang',this)">🔤 Языки</button>
+        <button class="ptab" onclick="filterP('bio',this)">🧬 Биология</button>
+        <button class="ptab" onclick="filterP('science',this)">⚗️ Химия</button>
+        <button class="ptab" onclick="filterP('physics',this)">⚡ Физика</button>
+        <button class="ptab" onclick="filterP('geo',this)">🌍 География</button>
+        <button class="ptab" onclick="filterP('history',this)">📖 История</button>
+        <button class="ptab" onclick="filterP('social',this)">👥 Общество</button>
+        <button class="ptab" onclick="filterP('sport',this)">🏅 Спорт</button>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid">
+      <div class="portfolio-item" data-cat="pinned" data-key="portfolio" onclick="openModal('portfolio','📌 Закреплено','🎬 Портфолио','Пример анимации и визуального стиля')">
+        <div class="video-thumb" style="background-image:url('img/thumb/portfolio.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">📌 Закреплено</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🎬 Портфолио</h3>
+          <p>Пример анимации и визуального стиля</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="lang" data-key="alphabet" onclick="openModal('alphabet','Английский · дошкольники','🔤 Алфавит','Учим буквы с Твинклом — интерактивная серия')">
+        <div class="video-thumb" style="background-image:url('img/thumb/alphabet.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Английский · дошкольники</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🔤 Алфавит</h3>
+          <p>Учим буквы с Твинклом — интерактивная серия</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="lang" data-key="colors" onclick="openModal('colors','Английский · дошкольники','🎨 Цвета на английском','Учим основные цвета с Твинклом и медвежонком')">
+        <div class="video-thumb" style="background-image:url('img/thumb/colors.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Английский · дошкольники</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🎨 Цвета на английском</h3>
+          <p>Учим основные цвета с Твинклом и медвежонком</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="lang" data-key="numbers" onclick="openModal('numbers','Английский · дошкольники','🔢 Числа 1–10','Весёлый счёт от 1 до 10 по-английски')">
+        <div class="video-thumb" style="background-image:url('img/thumb/numbers.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Английский · дошкольники</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🔢 Числа 1–10</h3>
+          <p>Весёлый счёт от 1 до 10 по-английски</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="lang" data-key="greetings" onclick="openModal('greetings','Английский · начальная школа','👋 Знакомство и эмоции','Первые фразы: приветствие, имя и настроение')">
+        <div class="video-thumb" style="background-image:url('img/thumb/greetings.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Английский · начальная школа</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>👋 Знакомство и эмоции</h3>
+          <p>Первые фразы: приветствие, имя и настроение</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="lang" data-key="words" onclick="openModal('words','Английский · начальная школа','📚 Важные слова','Команды и базовые глаголы на уроке английского')">
+        <div class="video-thumb" style="background-image:url('img/thumb/words.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Английский · начальная школа</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>📚 Важные слова</h3>
+          <p>Команды и базовые глаголы на уроке английского</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="butterfly" onclick="openModal('butterfly','Биология · 5 кл','🦋 Метаморфоз','Жизненный цикл бабочки — от гусеницы до крыльев')">
+        <div class="video-thumb" style="background-image:url('img/thumb/butterfly.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 5 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🦋 Метаморфоз</h3>
+          <p>Жизненный цикл бабочки — от гусеницы до крыльев</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="lichen" onclick="openModal('lichen','Биология · 5-6 кл','🌿 Лишайники и мхи','Симбиоз гриба и водоросли — как устроены лишайники')">
+        <div class="video-thumb" style="background-image:url('img/thumb/lichen.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 5-6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🌿 Лишайники и мхи</h3>
+          <p>Симбиоз гриба и водоросли — как устроены лишайники</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="ecosystem" onclick="openModal('ecosystem','Биология · 5-6 кл','🌱 Экосистема','Как связаны растения, животные, почва и вода в природе')">
+        <div class="video-thumb" style="background-image:url('img/thumb/ecosystem.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 5-6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🌱 Экосистема</h3>
+          <p>Как связаны растения, животные, почва и вода в природе</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="blood" onclick="openModal('blood','Биология · 8 кл','🩸 Иммунитет','Кровь и иммунная система — защитники организма')">
+        <div class="video-thumb" style="background-image:url('img/thumb/blood.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🩸 Иммунитет</h3>
+          <p>Кровь и иммунная система — защитники организма</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="heart" onclick="openModal('heart','Биология · 8 кл','❤️ Сердце','Как работает сердце и кровеносная система')">
+        <div class="video-thumb" style="background-image:url('img/thumb/heart.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>❤️ Сердце</h3>
+          <p>Как работает сердце и кровеносная система</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="worm" onclick="openModal('worm','Биология · 5 кл','🪱 Корневая система','Как питаются растения — корни и всасывание воды')">
+        <div class="video-thumb" style="background-image:url('img/thumb/worm.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 5 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🪱 Корневая система</h3>
+          <p>Как питаются растения — корни и всасывание воды</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="owl" onclick="openModal('owl','Биология · 6 кл','🦉 Фотосинтез','Как растения превращают свет в энергию')">
+        <div class="video-thumb" style="background-image:url('img/thumb/owl.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🦉 Фотосинтез</h3>
+          <p>Как растения превращают свет в энергию</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="skeleton" onclick="openModal('skeleton','Биология · 8 кл','💀 Скелет','Кости, нервная система и строение тела человека')">
+        <div class="video-thumb" style="background-image:url('img/thumb/skeleton.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>💀 Скелет</h3>
+          <p>Кости, нервная система и строение тела человека</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="bio" data-key="green" onclick="openModal('green','Биология · 6 кл','🟢 Фотосинтез 2','Как растения производят энергию из света')">
+        <div class="video-thumb" style="background-image:url('img/thumb/green.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Биология · 6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🟢 Фотосинтез 2</h3>
+          <p>Как растения производят энергию из света</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="science" data-key="scientist" onclick="openModal('scientist','Химия · 5-6 кл','⚗️ Химия','Твёрдость предметов и агрегатные состояния вещества')">
+        <div class="video-thumb" style="background-image:url('img/thumb/scientist.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Химия · 5-6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>⚗️ Химия</h3>
+          <p>Твёрдость предметов и агрегатные состояния вещества</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="science" data-key="hamster" onclick="openModal('hamster','Химия · 7-8 кл','🔬 Химия опыты','Химические эксперименты — реакции и превращения')">
+        <div class="video-thumb" style="background-image:url('img/thumb/hamster.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Химия · 7-8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🔬 Химия опыты</h3>
+          <p>Химические эксперименты — реакции и превращения</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="science" data-key="minecraft" onclick="openModal('minecraft','Физика · 8 кл','💎 Алмаз','Строение кристаллов в стиле Minecraft')">
+        <div class="video-thumb" style="background-image:url('img/thumb/minecraft.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Физика · 8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>💎 Алмаз</h3>
+          <p>Строение кристаллов в стиле Minecraft</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="physics" data-key="electricity" onclick="openModal('electricity','Физика · 8-9 кл','⚡ Электричество','Электроны, ток и как работает электричество')">
+        <div class="video-thumb" style="background-image:url('img/thumb/electricity.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Физика · 8-9 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>⚡ Электричество</h3>
+          <p>Электроны, ток и как работает электричество</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="physics" data-key="moon" onclick="openModal('moon','Физика · 7 кл','🌙 Гравитация','Гравитация — почему мы не улетаем в космос')">
+        <div class="video-thumb" style="background-image:url('img/thumb/moon.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Физика · 7 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🌙 Гравитация</h3>
+          <p>Гравитация — почему мы не улетаем в космос</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="physics" data-key="magnet" onclick="openModal('magnet','Физика · 8 кл','🧲 Магнитное поле','Как работает магнит и магнитное поле')">
+        <div class="video-thumb" style="background-image:url('img/thumb/magnet.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Физика · 8 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🧲 Магнитное поле</h3>
+          <p>Как работает магнит и магнитное поле</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="geo" data-key="mountains" onclick="openModal('mountains','География · 6 кл','⛰️ Горы','Типы гор, вулканы и рельеф Земли')">
+        <div class="video-thumb" style="background-image:url('img/thumb/mountains.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">География · 6 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>⛰️ Горы</h3>
+          <p>Типы гор, вулканы и рельеф Земли</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="geo" data-key="compass" onclick="openModal('compass','География · 5 кл','🧭 Стороны света','Компас, стороны света и ориентирование на местности')">
+        <div class="video-thumb" style="background-image:url('img/thumb/compass.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">География · 5 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🧭 Стороны света</h3>
+          <p>Компас, стороны света и ориентирование на местности</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="history" data-key="dino" onclick="openModal('dino','История · 5 кл','🦕 Динозавры','Мезозойская эра — кто такие динозавры и почему исчезли')">
+        <div class="video-thumb" style="background-image:url('img/thumb/dino.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">История · 5 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🦕 Динозавры</h3>
+          <p>Мезозойская эра — кто такие динозавры и почему исчезли</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="social" data-key="boy" onclick="openModal('boy','Обществознание · 4 кл','🌍 Люди разные','Почему все люди отличаются друг от друга')">
+        <div class="video-thumb" style="background-image:url('img/thumb/boy.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Обществознание · 4 кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🌍 Люди разные</h3>
+          <p>Почему все люди отличаются друг от друга</p>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="sport" data-key="hockey" onclick="openModal('hockey','Физкультура · все кл','🏒 Хоккей','Правила игры и командная стратегия')">
+        <div class="video-thumb" style="background-image:url('img/thumb/hockey.webp');background-size:cover;background-position:center">
+          <div class="play-btn">▶</div>
+          <span class="thumb-label">Физкультура · все кл</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>🏒 Хоккей</h3>
+          <p>Правила игры и командная стратегия</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- REVIEWS -->
+<div id="page-reviews" class="page">
+  <div class="section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-title">Отзывы <span>клиентов</span></div>
+        <div class="section-sub">Реальные отзывы с платформы Kwork</div>
+      </div>
+      <a class="kwork-link" href="https://kwork.com/user/vladval" target="_blank">
+        <div style="font-size:1.8rem">⭐</div>
+        <div><h3 style="font-size:0.9rem;font-weight:700;margin-bottom:0.15rem">Все отзывы на Kwork</h3><p style="font-size:0.76rem;color:rgba(255,255,255,0.42)">100+ выполненных заказов · рейтинг 5.0</p></div>
+        <div style="margin-left:auto;color:var(--purple)">→</div>
+      </a>
+      <div class="reviews-stats">
+        <div><div class="r-stat-num">100+</div><div class="r-stat-label">проектов</div></div>
+        <div><div class="r-stat-num">⭐ 5.0</div><div class="r-stat-label">средняя оценка</div></div>
+        <div><div class="r-stat-num">5+</div><div class="r-stat-label">стран</div></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Результат превзошел все наши ожидания! Команда креативна, всегда на связи, заинтересована в качественном результате."</div><div class="review-author">Diana V.</div><div class="review-type">Образовательная анимация</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"ЛУЧШИЕ! Сделали мультфильм меньше чем за сутки. Все смотрели с восхищением и восторгом. ИДЕАЛЬНО!"</div><div class="review-author">Katrin S.</div><div class="review-type">Образовательный ролик</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Уже во второй раз работаю с командой. Все замечания учитывают моментально. Работать с ними — настоящее удовольствие!"</div><div class="review-author">Antropova O.</div><div class="review-type">Серия обучающих роликов</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Профессионалы своего дела! Внимание к деталям, творческий подход. Результат всегда превосходит ожидания."</div><div class="review-author">Temaxamov</div><div class="review-type">Образовательный курс</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Обращаемся уже более 10 раз. Все оперативно и эффективно. Рекомендуем как надёжного партнёра!"</div><div class="review-author">Bizmanyak</div><div class="review-type">Серия роликов</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Отличная работа — быстро и качественно. Очень ответственно подходят к задаче, погружаются в проект."</div><div class="review-author">Swkodin</div><div class="review-type">3D анимация</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Создали анимацию для обучающего курса. Отлично понимают задачу, создают великолепную картинку!"</div><div class="review-author">Dmitry</div><div class="review-type">Обучающая анимация</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Работа выполнена в срок, качество на высоком уровне. Готовы вносить правки. Буду заказывать снова!"</div><div class="review-author">Raimik</div><div class="review-type">Образовательный ролик</div></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><div class="review-text">"Имиджевый ролик для школы. Команда отлично справилась, учла все пожелания. Очень понравилось!"</div><div class="review-author">Irina T.</div><div class="review-type">Ролик для школы</div></div>
+      </div>
+    </div>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- CONTACTS -->
+<div id="page-contacts" class="page">
+  <div class="section">
+    <div class="contacts-inner">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-title">Свяжитесь <span>с нами</span></div>
+        <div class="section-sub">Обсудим идею бесплатно — ответим за 5 минут</div>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="https://instagram.com/va.mi_ai" target="_blank">
+          <div class="contact-icon">📸</div>
+          <div class="contact-info"><h3>Instagram</h3><p>@va.mi_ai — написать для связи</p></div>
+          <div class="contact-arrow">→</div>
+        </a>
+        <a class="contact-card" href="https://kwork.com/user/vladval" target="_blank">
+          <div class="contact-icon">⭐</div>
+          <div class="contact-info"><h3>Kwork</h3><p>Отзывы и портфолио</p></div>
+          <div class="contact-arrow">→</div>
+        </a>
+      </div>
+      <div class="contact-form">
+        <h3>Оставить заявку</h3>
+        <div id="formSuccess" style="display:none;text-align:center;padding:2rem">
+          <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+          <h3 id="fsTitle" style="color:var(--teal);margin-bottom:0.5rem">Заявка отправлена!</h3>
+          <p id="fsText" style="color:rgba(255,255,255,0.45);font-size:0.88rem">Мы свяжемся с вами в течение 5 минут</p>
+        </div>
+        <div id="formBody">
+          <div class="form-row hp" aria-hidden="true"><label>Website</label><input type="text" id="f_website" tabindex="-1" autocomplete="off"></div>
+          <div class="form-row"><label>Ваше имя</label><input type="text" id="f_name" placeholder="Как вас зовут?"></div>
+          <div class="form-row"><label>Telegram / Instagram</label><input type="text" id="f_contact" placeholder="@username"></div>
+          <div class="form-row"><label>Предмет и тема</label><input type="text" id="f_subject" placeholder="Например: Биология — строение клетки"></div>
+          <div class="form-row"><label>Для кого</label>
+            <select id="f_for"><option>Частная школа</option><option>Репетитор</option><option>Онлайн-курс</option><option>Родитель</option><option>Другое</option></select>
+          </div>
+          <div class="form-row"><label>Расскажите подробнее</label><textarea id="f_details" placeholder="Опишите проект..."></textarea></div>
+          <button class="form-submit" id="submitBtn" onclick="sendForm()">Отправить заявку →</button>
+          <div id="formError" style="display:none;color:#ff6b6b;font-size:0.82rem;margin-top:0.7rem;text-align:center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>© 2026 VAMI STUDIO</span><span>AI-анимация для образования</span></footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-wrap">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-box">
+      <div class="modal-media" id="modalMedia"><img class="modal-img" id="modalImg" src="" alt=""></div>
+      <div class="modal-body">
+        <div class="modal-tag" id="modalTag"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-btns">
+          <a class="modal-btn ig" href="https://instagram.com/va.mi_ai" target="_blank">📸 Инста</a>
+          <a class="modal-btn order" href="#" onclick="closeModal();showPage('contacts');return false">🎬 Хочу такое же</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ НАСТРОЙКИ (меняйте здесь) ============
+const RUB_PER_USD = 85;   // курс для пересчёта ₽ → $
+const FORM_ENDPOINT = ''; // URL вашего Worker (см. form-worker.js). Пусто = форма откроет Telegram с готовым текстом
+const TG_USER = 'W_e_wal';
+// Видео из папки video/ подхватываются автоматически по имени файла (см. video/README.txt).
+// Здесь — только если нужен YouTube или нестандартное имя: ключ карточки → {yt:'ID_ролика'} или {mp4:'путь.mp4'}
+// Ключи: scientist, alphabet, hamster, minecraft, boy, butterfly, electricity, moon, blood, heart,
+//        hockey, mountains, worm, owl, compass, magnet, skeleton, green, dino
+const VIDEOS = {
+  alphabet: {yt: 'RI79dG0v3nQ'},
+  words: {yt: 'H635jhX5pNk'},
+  greetings: {yt: 'mdIPwY0P84M'},
+  numbers: {yt: 'ts63sycD_Hw'},
+  colors: {yt: '9TNKpwtkFnU'}
+};
+// Короткие зацикленные превью на миниатюрах (muted mp4/webm, 2–4 сек, до 1 МБ): ключ → 'video/preview.mp4'
+const PREVIEWS = {};
+// ===================================================
+
+const modalImgs = {"portfolio": "img/modal/portfolio.webp", "scientist": "img/modal/scientist.webp", "alphabet": "img/modal/alphabet.webp", "colors": "img/modal/colors.webp", "numbers": "img/modal/numbers.webp", "greetings": "img/modal/greetings.webp", "words": "img/modal/words.webp", "hamster": "img/modal/hamster.webp", "minecraft": "img/modal/minecraft.webp", "boy": "img/modal/boy.webp", "butterfly": "img/modal/butterfly.webp", "lichen": "img/modal/lichen.webp", "ecosystem": "img/modal/ecosystem.webp", "electricity": "img/modal/electricity.webp", "moon": "img/modal/moon.webp", "blood": "img/modal/blood.webp", "heart": "img/modal/heart.webp", "hockey": "img/modal/hockey.webp", "mountains": "img/modal/mountains.webp", "worm": "img/modal/worm.webp", "owl": "img/modal/owl.webp", "compass": "img/modal/compass.webp", "magnet": "img/modal/magnet.webp", "robot": "img/modal/robot.webp", "skeleton": "img/modal/skeleton.webp", "green": "img/modal/green.webp", "dino": "img/modal/dino.webp"};
+const DICT = {"Главная": "Home", "Приложения": "Apps", "Цены": "Pricing", "Портфолио": "Portfolio", "Отзывы": "Reviews", "Контакты": "Contacts", "Написать →": "Contact us →", "🎓 AI-анимация для образования": "🎓 AI animation for education", "Объясняем": "We explain", "любой предмет": "any subject", "через мультфильм": "through a cartoon", "Химия · Биология · Физика · История · Языки и другие": "Chemistry · Biology · Physics · History · Languages and more", "Ребёнок запомнит урок через анимацию лучше, чем через учебник": "Kids remember a lesson better from an animation than from a textbook", "проектов": "projects", "года опыта": "years of experience", "стран": "countries", "Рассчитать цену →": "Get a price →", "Смотреть работы": "See our work", "Какой": "Which", "предмет": "subject", "объясняем?": "do we explain?", "Любая тема школьной программы — в увлекательном мультфильме": "Any school topic, turned into an engaging cartoon", "Химия": "Chemistry", "Реакции, опыты, элементы": "Reactions, experiments, elements", "Биология": "Biology", "Клетки, организмы, иммунитет": "Cells, organisms, immunity", "Физика": "Physics", "Электричество, гравитация, силы": "Electricity, gravity, forces", "География": "Geography", "Рельеф, климат, страны": "Landforms, climate, countries", "История": "History", "События, личности, эпохи": "Events, people, eras", "Языки": "Languages", "Алфавит, грамматика, слова": "Alphabet, grammar, vocabulary", "Обществознание": "Social studies", "Общество, право, человек": "Society, law, the individual", "Спорт и ЗОЖ": "Sports & health", "Правила игр, здоровье": "Game rules, healthy living", "Для кого мы": "Who we", "for_whom_work": "work for", "Создаём контент для всех участников образовательного процесса": "We create content for everyone in the learning process", "Школы": "Schools", "Серии уроков по программе": "Lesson series following the curriculum", "Репетиторы": "Tutors", "Разовые ролики по темам": "One-off videos on specific topics", "Онлайн-курсы": "Online courses", "Анимация для платформ": "Animation for learning platforms", "Родители": "Parents", "Объяснить тему ребёнку": "Explain a topic to your child", "Как мы": "How we", "работаем": "work", "Три шага — и ваш мультфильм готов": "Three steps to your finished cartoon", "Обсуждаем тему": "We discuss the topic", "Называете предмет и тему. Мы предлагаем концепцию и сценарий.": "You name the subject and topic. We propose the concept and script.", "Создаём анимацию": "We create the animation", "Уникальные персонажи, понятные объяснения, озвучка и музыка.": "Original characters, clear explanations, voiceover and music.", "Получаете ролик": "You get the video", "Готовый мультфильм в нужном формате. Правки включены.": "The finished cartoon in the format you need. Revisions included.", "Нужно больше, чем ролик?": "Need more than a video?", "Сделаем игровое мини-приложение под ключ: темы-планеты, награды, магазин и отчёт для родителей. Пример — Twinkle, английский для малышей.": "We build a game-style mini-app from start to launch: topic planets, rewards, a shop and a parent report. Example: Twinkle, English for young children.", "Смотреть пример →": "See the example →", "Готовы объяснить": "Ready to explain", "любую тему?": "any topic?", "Рассчитайте стоимость или напишите нам — ответим за 5 минут": "Get a price estimate or message us — we reply within 5 minutes", "AI-анимация для образования": "AI animation for education", "Приложение": "Turnkey", "под ключ": "app", "Не просто ролик, а игра, в которой ребёнок учится каждый день: проходит темы, получает награды, а родители видят прогресс.": "Not just a video, but a game where a child learns every day: completes topics, earns rewards, and parents see the progress.", "Пример: Twinkle": "Example: Twinkle", "Английский для дошкольников. Ниже — экраны приложения.": "English for preschoolers. The app's screens are below.", "Карта": "Map", "Темы-планеты и задание дня": "Topic planets and a daily task", "Ракета": "Rocket", "Ракету собирают из деталей за звёзды": "The rocket is built from parts bought with stars", "Магазин": "Shop", "Сундуки, площадки и наклейки за звёзды": "Chests, launch pads and stickers for stars", "Награды": "Rewards", "Звания, серии дней и медали": "Ranks, daily streaks and medals", "Родителям": "For parents", "Отчёт по каждой теме": "A progress report for every topic", "Что входит": "What's included", "Идея и игровая механика под вашу тему и возраст": "Concept and game mechanics tailored to your topic and age group", "Персонаж-проводник и визуальный стиль": "A guide character and a visual style", "Уроки, задания и озвучка": "Lessons, exercises and voiceover", "Разработка и запуск мини-приложения": "Development and launch of the mini-app", "Звёзды, звания, награды и магазин": "Stars, ranks, rewards and a shop", "Отчёт для родителей и доработки после запуска": "A parent report and post-launch improvements", "Как это проходит": "How it works", "Бриф и механика": "Brief and mechanics", "Обсуждаем тему, возраст и цель, придумываем игровую механику.": "We discuss the topic, age group and goal, and design the game mechanics.", "Дизайн и контент": "Design and content", "Рисуем персонажа и экраны, готовим уроки, задания и озвучку.": "We create the character and screens, and prepare lessons, exercises and voiceover.", "Запуск и доработка": "Launch and refinement", "Собираем приложение, запускаем и дорабатываем по обратной связи.": "We build and launch the app, then refine it based on feedback.", "Обсудим ваше приложение": "Let's discuss your app", "Стоимость зависит от числа тем и механик. Назовите тему и возраст — пришлём оценку и сроки.": "The price depends on the number of topics and mechanics. Tell us the topic and age group, and we'll send an estimate and timeline.", "Обсудить приложение →": "Discuss your app →", "Нужно приложение, а не ролик?": "Need an app, not a video?", "Разработка под ключ. Цена — после брифа.": "Turnkey development. Price after a brief.", "Подробнее →": "Learn more →", "Калькулятор": "Price", "цены": "calculator", "Выберите параметры — получите ориентировочную стоимость": "Choose your options to get an estimate", "🧮 Рассчитать": "🧮 Calculate", "стоимость": "your price", "Формат": "Format", "📹 Разовый урок": "📹 Single video", "📚 Серия уроков": "📚 Lesson series", "🎓 Полный курс": "🎓 Full course", "Длительность:": "Duration:", "30 сек": "30 sec", "3 мин": "3 min", "5 мин": "5 min", "10 мин": "10 min", "Эпизодов:": "Episodes:", "Опции": "Options", "Разработка героев": "Character design", "AI-озвучка": "AI voiceover", "Звуковые эффекты": "Sound effects", "Монтаж и переходы": "Editing & transitions", "Апскейл 4K": "4K upscale", "Сценарий с нуля": "Script from scratch", "Срочность (до 3 дней)": "Rush (within 3 days)", "Субтитры": "Subtitles", "Ориентировочная стоимость": "Estimated price", "Точная цена — после обсуждения проекта": "Final price after we discuss the project", "Обсудить →": "Discuss →", "Готовые": "Ready-made", "пакеты": "packages", "Фиксированные пакеты для быстрого старта": "Fixed-price packages for a quick start", "Разовый урок": "Single video", "/ ролик": "/ video", "До 1 минуты": "Up to 1 minute", "1 тема": "1 topic", "1 правка": "1 revision", "Заказать": "Order", "🔥 Популярный": "🔥 Popular", "Серия уроков": "Lesson series", "Скидка 10%": "10% off", "/ 3 ролика": "/ 3 videos", "3 ролика по 2-3 мин": "3 videos, 2–3 min each", "Единые персонажи": "Consistent characters", "Монтаж": "Editing", "3 правки каждый": "3 revisions each", "Скидка 15%": "15% off", "Полный курс": "Full course", "/ 8+ роликов": "/ 8+ videos", "8+ эпизодов": "8+ episodes", "Уникальные герои": "Original characters", "Озвучка + музыка": "Voiceover + music", "Безлимит правок": "Unlimited revisions", "Скидка 10% за пакет": "10% package discount", "Скидка 15% за пакет": "15% package discount", "Наши": "Our", "работы": "work", "Нажмите на карточку — узнайте подробнее": "Click a card to learn more", "Все работы": "All work", "⚗️ Химия": "⚗️ Chemistry", "🧬 Биология": "🧬 Biology", "⚡ Физика": "⚡ Physics", "🌍 География": "🌍 Geography", "🔤 Языки": "🔤 Languages", "📖 История": "📖 History", "👥 Общество": "👥 Social studies", "🏅 Спорт": "🏅 Sports", "Химия · 5-6 кл": "Chemistry · grades 5–6", "Английский · дошкольники": "English · preschool", "Химия · 7-8 кл": "Chemistry · grades 7–8", "Физика · 8 кл": "Physics · grade 8", "Обществознание · 4 кл": "Social studies · grade 4", "Биология · 5 кл": "Biology · grade 5", "Физика · 8-9 кл": "Physics · grades 8–9", "Физика · 7 кл": "Physics · grade 7", "Биология · 8 кл": "Biology · grade 8", "Физкультура · все кл": "PE · all grades", "География · 6 кл": "Geography · grade 6", "Биология · 6 кл": "Biology · grade 6", "География · 5 кл": "Geography · grade 5", "История · 5 кл": "History · grade 5", "Твёрдость предметов и агрегатные состояния вещества": "Hardness of materials and the states of matter", "🔤 Алфавит": "🔤 Alphabet", "Учим буквы с Твинклом — интерактивная серия": "Learning letters with Twinkle — an interactive series", "🔬 Химия опыты": "🔬 Chemistry experiments", "Химические эксперименты — реакции и превращения": "Chemical experiments: reactions and transformations", "💎 Алмаз": "💎 Diamond", "Строение кристаллов в стиле Minecraft": "Crystal structure, Minecraft style", "🌍 Люди разные": "🌍 People are different", "Почему все люди отличаются друг от друга": "Why people are all different from each other", "🦋 Метаморфоз": "🦋 Metamorphosis", "Жизненный цикл бабочки — от гусеницы до крыльев": "A butterfly's life cycle, from caterpillar to wings", "⚡ Электричество": "⚡ Electricity", "Электроны, ток и как работает электричество": "Electrons, current and how electricity works", "🌙 Гравитация": "🌙 Gravity", "Гравитация — почему мы не улетаем в космос": "Gravity: why we don't float off into space", "🩸 Иммунитет": "🩸 Immunity", "Кровь и иммунная система — защитники организма": "Blood and the immune system, the body's defenders", "❤️ Сердце": "❤️ The heart", "Как работает сердце и кровеносная система": "How the heart and circulatory system work", "🏒 Хоккей": "🏒 Hockey", "Правила игры и командная стратегия": "Rules of the game and team strategy", "⛰️ Горы": "⛰️ Mountains", "Типы гор, вулканы и рельеф Земли": "Types of mountains, volcanoes and the Earth's landforms", "🪱 Корневая система": "🪱 Root system", "Как питаются растения — корни и всасывание воды": "How plants feed: roots and water uptake", "🦉 Фотосинтез": "🦉 Photosynthesis", "Как растения превращают свет в энергию": "How plants turn light into energy", "🧭 Стороны света": "🧭 Cardinal directions", "Компас, стороны света и ориентирование на местности": "Compass, cardinal directions and finding your way", "🧲 Магнитное поле": "🧲 Magnetic field", "Как работает магнит и магнитное поле": "How magnets and magnetic fields work", "💀 Скелет": "💀 The skeleton", "Кости, нервная система и строение тела человека": "Bones, the nervous system and the human body", "🟢 Фотосинтез 2": "🟢 Photosynthesis 2", "Как растения производят энергию из света": "How plants make energy from light", "🦕 Динозавры": "🦕 Dinosaurs", "Мезозойская эра — кто такие динозавры и почему исчезли": "The Mesozoic era: what dinosaurs were and why they died out", "✈️ Написать в TG": "✈️ Message on Telegram", "📸 Инста": "📸 Instagram", "🎬 Хочу такое же": "🎬 I want one like this", "клиентов": "from clients", "Реальные отзывы с платформы Kwork": "Real reviews from Kwork (translated from Russian)", "Все отзывы на Kwork": "All reviews on Kwork", "100+ выполненных заказов · рейтинг 5.0": "100+ completed orders · rating 5.0", "средняя оценка": "average rating", "Образовательная анимация": "Educational animation", "Образовательный ролик": "Educational video", "Серия обучающих роликов": "Series of training videos", "Образовательный курс": "Educational course", "Серия роликов": "Video series", "3D анимация": "3D animation", "Обучающая анимация": "Training animation", "Ролик для школы": "Video for a school", "Свяжитесь": "Get in", "с нами": "touch", "Обсудим идею бесплатно — ответим за 5 минут": "Let's discuss your idea for free — we reply within 5 minutes", "Telegram Бот": "Telegram bot", "@vami_studiobot — оставить заявку": "@vami_studiobot — leave a request", "@va.mi_ai — примеры работ": "@va.mi_ai — examples of our work", "vladval — отзывы и портфолио": "vladval — reviews and portfolio", "Оставить заявку": "Send a request", "Заявка отправлена!": "Request sent!", "Мы свяжемся с вами в течение 5 минут": "We'll get back to you within 5 minutes", "Почти готово!": "Almost done!", "Telegram открыт с готовым текстом — нажмите «Отправить». Текст также скопирован в буфер.": "Telegram opened with your message ready: press Send. The text is also copied to your clipboard.", "Ваше имя": "Your name", "Предмет и тема": "Subject and topic", "Для кого": "Who is it for", "Частная школа": "Private school", "Репетитор": "Tutor", "Онлайн-курс": "Online course", "Родитель": "Parent", "Другое": "Other", "Расскажите подробнее": "Tell us more", "Отправить заявку →": "Send request →", "Отправляем...": "Sending...", "Пожалуйста заполните имя и контакт": "Please enter your name and contact", "Ошибка отправки. Напишите нам напрямую в TG: @W_e_wal": "Could not send. Message us directly on Telegram: @W_e_wal", "Как вас зовут?": "Your name", "Например: Биология — строение клетки": "e.g. Biology: cell structure", "Опишите проект...": "Describe your project...", "Разработка приложения под ключ": "Turnkey app development", "\"Результат превзошел все наши ожидания! Команда креативна, всегда на связи, заинтересована в качественном результате.\"": "\"The result exceeded all our expectations! The team is creative, always in touch and committed to quality.\"", "\"ЛУЧШИЕ! Сделали мультфильм меньше чем за сутки. Все смотрели с восхищением и восторгом. ИДЕАЛЬНО!\"": "\"THE BEST! They made the cartoon in under a day. Everyone watched it with delight. PERFECT!\"", "\"Уже во второй раз работаю с командой. Все замечания учитывают моментально. Работать с ними — настоящее удовольствие!\"": "\"This is my second time working with the team. They apply every comment immediately. A real pleasure to work with!\"", "\"Профессионалы своего дела! Внимание к деталям, творческий подход. Результат всегда превосходит ожидания.\"": "\"True professionals! Attention to detail and a creative approach. The result always exceeds expectations.\"", "\"Обращаемся уже более 10 раз. Все оперативно и эффективно. Рекомендуем как надёжного партнёра!\"": "\"We've come back more than 10 times. Fast and efficient every time. We recommend them as a reliable partner!\"", "\"Отличная работа — быстро и качественно. Очень ответственно подходят к задаче, погружаются в проект.\"": "\"Great work, fast and high quality. They take the task very seriously and dive deep into the project.\"", "\"Создали анимацию для обучающего курса. Отлично понимают задачу, создают великолепную картинку!\"": "\"They made the animation for our training course. They understand the task perfectly and create gorgeous visuals!\"", "\"Работа выполнена в срок, качество на высоком уровне. Готовы вносить правки. Буду заказывать снова!\"": "\"Delivered on time, high quality, and open to revisions. I will order again!\"", "\"Имиджевый ролик для школы. Команда отлично справилась, учла все пожелания. Очень понравилось!\"": "\"A brand video for our school. The team did a great job and took all our wishes into account. We loved it!\"", "Демо": "Demo", "Живая запись приложения": "A live recording of the app", "Написать в Telegram": "Message us on Telegram", "Открыть Twinkle в Telegram →": "Open Twinkle in Telegram →", "🎨 Цвета на английском": "🎨 Colors in English", "Учим основные цвета с Твинклом и медвежонком": "Learning basic colors with Twinkle and the bear", "🔢 Числа 1–10": "🔢 Numbers 1–10", "Весёлый счёт от 1 до 10 по-английски": "Fun counting from 1 to 10 in English", "Английский · начальная школа": "English · primary", "👋 Знакомство и эмоции": "👋 Greetings & feelings", "Первые фразы: приветствие, имя и настроение": "First phrases: greetings, names and feelings", "📚 Важные слова": "📚 Classroom words", "Команды и базовые глаголы на уроке английского": "Essential commands and verbs for English class", "Биология · 5-6 кл": "Biology · grades 5–6", "🌿 Лишайники и мхи": "🌿 Lichens & mosses", "Симбиоз гриба и водоросли — как устроены лишайники": "Symbiosis of fungus and algae: how lichens work", "🌱 Экосистема": "🌱 Ecosystem", "Как связаны растения, животные, почва и вода в природе": "How plants, animals, soil and water connect in nature", "📌 Закреплено": "📌 Pinned", "🎬 Портфолио": "🎬 Portfolio", "Пример анимации и визуального стиля": "Animation & visual style showcase", "Реальные отзывы клиентов": "Real client reviews", "@va.mi_ai — написать для связи": "@va.mi_ai — message us", "Отзывы и портфолио": "Reviews & portfolio"};
+const META = {
+  ru: {title: 'VAMI STUDIO — AI-анимация для образования',
+       desc: 'VAMI STUDIO — образовательные мультфильмы и приложения под ключ: химия, биология, физика, языки. Озвучка, монтаж, расчёт цены онлайн.'},
+  en: {title: 'VAMI STUDIO — AI animation for education',
+       desc: 'VAMI STUDIO creates educational cartoons and turnkey learning apps: chemistry, biology, physics, languages. Voiceover, editing, instant price calculator.'}
+};
+
+let lang = 'ru', cur = 'RUB', curChosen = false;
+const origText = new Map();
+
+function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+// ---------- i18n ----------
+function tr(s) { return lang === 'en' && DICT[s] !== undefined ? DICT[s] : s; }
+
+function walk(node) {
+  if (node.nodeType === 3) {
+    const raw = node.nodeValue, k = raw.trim();
+    if (!k) return;
+    const p = node.parentNode;
+    const key = (p && p.dataset && p.dataset.k) || k;
+    if (lang === 'en') {
+      if (DICT[key] !== undefined && !origText.has(node)) {
+        origText.set(node, raw);
+        node.nodeValue = raw.replace(k, () => DICT[key]);
+      }
+    } else if (origText.has(node)) {
+      node.nodeValue = origText.get(node);
+      origText.delete(node);
+    }
+    return;
+  }
+  if (node.nodeType !== 1 || node.tagName === 'SCRIPT' || node.tagName === 'STYLE') return;
+  node.childNodes.forEach(walk);
+}
+// записать русский текст в элемент и перевести, если включён EN
+function setText(el, ru) { el.textContent = ru; walk(el); }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  walk(document.body);
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    if (!el.dataset.phRu) el.dataset.phRu = el.getAttribute('placeholder');
+    el.setAttribute('placeholder', tr(el.dataset.phRu));
+  });
+  document.title = META[lang].title;
+  const d = document.querySelector('meta[name=description]'); if (d) d.content = META[lang].desc;
+  const ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.content = META[lang].title;
+  const od = document.querySelector('meta[property="og:description"]'); if (od) od.content = META[lang].desc;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('.cur-btn').forEach(b => b.classList.toggle('on', b.dataset.cur === cur));
+  const pv = document.querySelector('.portfolio-item[data-key="portfolio"] .video-thumb video');
+  if (pv) {
+    const nextSrc = previewSrc('portfolio');
+    if (pv.getAttribute('src') !== nextSrc) { pv.src = nextSrc; pv.play().catch(() => {}); }
+  }
+  updateMoney(); updateCalc();
+}
+function setLang(l) {
+  lang = l; store('vami_lang', l);
+  if (!curChosen) cur = l === 'en' ? 'USD' : 'RUB';
+  applyLang();
+}
+function setCur(c) { cur = c; curChosen = true; store('vami_cur', c); applyLang(); }
+
+// ---------- деньги ----------
+function usd(rub) {
+  const v = rub / RUB_PER_USD, step = v < 200 ? 5 : 10;
+  return Math.max(step, Math.round(v / step) * step);
+}
+function fmt(rub) {
+  return cur === 'USD' ? '$' + usd(rub).toLocaleString('en-US') : Math.round(rub).toLocaleString('ru-RU') + ' ₽';
+}
+function updateMoney() {
+  document.querySelectorAll('.m[data-rub]').forEach(el => el.textContent = fmt(+el.dataset.rub));
+  document.querySelectorAll('.option-price[data-rub]').forEach(el => {
+    el.textContent = '+' + fmt(+el.dataset.rub) + (el.dataset.unit ? '/' + (lang === 'en' ? 'min' : 'мин') : '');
+  });
+}
+
+// ---------- навигация ----------
+const PAGES = ['home', 'apps', 'prices', 'portfolio', 'reviews', 'contacts'];
+function showPage(name, noPush) {
+  if (!PAGES.includes(name)) name = 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const el = document.getElementById('nav-' + name);
+  if (el) el.classList.add('active');
+  if (!noPush && location.hash !== '#' + name) {
+    try { history.pushState(null, '', '#' + name); } catch (e) { location.hash = name; }
+  }
+  window.scrollTo(0, 0);
+  closeMenu();
+}
+window.addEventListener('popstate', () => showPage(location.hash.slice(1) || 'home', true));
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+function askApp() {
+  showPage('contacts');
+  document.getElementById('f_subject').value = tr('Разработка приложения под ключ');
+}
+
+// ---------- модалка ----------
+function openModal(key, tag, title, desc) {
+  const img = document.getElementById('modalImg'), media = document.getElementById('modalMedia');
+  media.querySelectorAll('.modal-vid').forEach(n => n.remove());
+  media.classList.toggle('vertical', key === 'app-demo');
+  img.src = modalImgs[key] || ''; img.alt = title; img.style.display = key === 'app-demo' ? 'none' : '';
+  const v = VIDEOS[key];
+  let node;
+  if (v && v.yt) {
+    node = document.createElement('iframe');
+    node.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.yt) + '?autoplay=1&rel=0&playsinline=1';
+    node.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    node.allowFullscreen = true; node.title = title;
+    img.style.display = 'none';
+  } else if (key === 'portfolio' || key === 'app-demo') {
+    node = document.createElement('video');
+    node.src = key === 'app-demo' ? VIDEO_DIR + 'app-demo.mp4' : previewSrc(key);
+    node.controls = true; node.autoplay = true; node.loop = true; node.playsInline = true;
+    node.poster = modalImgs[key] || '';
+  } else {
+    // видео из папки video/: если полного файла нет, пробуем превью без звука, иначе остаётся картинка
+    node = document.createElement('video');
+    node.src = fullSrc(key); node.controls = true; node.autoplay = true; node.playsInline = true;
+    node.poster = modalImgs[key] || '';
+    node.addEventListener('error', () => {
+      if (!node.dataset.triedPreview) {
+        node.dataset.triedPreview = '1';
+        node.muted = true; node.loop = true;
+        node.src = previewSrc(key);
+        node.play().catch(() => {});
+      } else {
+        node.remove();
+      }
+    });
+  }
+  node.className = 'modal-vid';
+  media.appendChild(node);
+  setText(document.getElementById('modalTag'), tag);
+  setText(document.getElementById('modalTitle'), title);
+  setText(document.getElementById('modalDesc'), desc);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  const media = document.getElementById('modalMedia');
+  media.querySelectorAll('.modal-vid').forEach(n => n.remove());   // останавливает воспроизведение
+  document.getElementById('modalImg').style.display = '';
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) { if (e.target.id === 'modalOverlay') closeModal(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ---------- портфолио ----------
+function filterP(cat, btn) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+// Папка video/: файл с нужным именем подхватывается сам, прописывать ничего не нужно.
+//   video/<ключ>.mp4          — полное видео (открывается по клику на карточку)
+//   video/<ключ>-preview.mp4  — короткая петля на миниатюре
+//   video/app-demo.mp4        — запись приложения на странице «Приложения»
+const VIDEO_DIR = 'video/';
+const previewSrc = key => PREVIEWS[key] || (key === 'portfolio' && lang === 'en' ? VIDEO_DIR + 'portfolio-en-preview.mp4' : VIDEO_DIR + key + '-preview.mp4');
+const fullSrc = key => (VIDEOS[key] && VIDEOS[key].mp4) || VIDEO_DIR + key + '.mp4';
+// пробуем загрузить файл; если его нет — тихо ничего не происходит
+function probeVideo(src, onOk) {
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+  v.addEventListener('loadedmetadata', () => onOk(v), {once: true});
+  v.src = src;
+  return v;
+}
+let playIO = null;
+function initPreviews() {
+  if (!('IntersectionObserver' in window)) return;
+  playIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), {threshold: 0.5});
+  const probeIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    probeIO.unobserve(e.target);
+    probeVideo(previewSrc(e.target.dataset.key), v => {
+      v.setAttribute('aria-hidden', 'true');
+      e.target.querySelector('.video-thumb').prepend(v);
+      playIO.observe(v);
+    });
+  }), {rootMargin: '200px'});
+  document.querySelectorAll('.portfolio-item[data-key]').forEach(i => probeIO.observe(i));
+}
+function initAppDemo() {
+  probeVideo(VIDEO_DIR + 'app-demo.mp4', v => {
+    const box = document.createElement('div');
+    box.className = 'phone';
+    box.innerHTML = '<div class="phone-frame" role="button" tabindex="0" style="cursor:pointer" aria-label="Открыть видео"><span class="phone-expand" aria-hidden="true">⛶</span></div><h3></h3><p></p>';
+    v.autoplay = true;
+    const frame = box.firstChild;
+    frame.prepend(v);
+    const openDemo = () => openModal('app-demo', 'Приложение', 'Демо', 'Живая запись приложения');
+    frame.addEventListener('click', openDemo);
+    frame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(); } });
+    setText(box.querySelector('h3'), 'Демо');
+    setText(box.querySelector('p'), 'Живая запись приложения');
+    document.querySelector('.phones').prepend(box);
+    v.play().catch(() => {});
+  });
+}
+// клавиатура для кликабельных карточек
+document.querySelectorAll('.portfolio-item,.subject-card,.burger').forEach(el => {
+  el.tabIndex = 0; if (!el.getAttribute('role')) el.setAttribute('role', 'button');
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+});
+
+// ---------- калькулятор ----------
+const baseRates = {single: 6000, series: 5500, course: 5000};
+let selType = 'single';
+function selectType(btn) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selType = btn.dataset.type;
+  document.getElementById('episodesRow').style.display = selType !== 'single' ? 'block' : 'none';
+  updateCalc();
+}
+function toggleOption(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+  updateCalc();
+}
+function updateCalc() {
+  const dur = parseFloat(document.getElementById('durSlider').value);
+  document.getElementById('durVal').textContent = dur < 1 ? (lang === 'en' ? '30 sec' : '30 сек') : dur + (lang === 'en' ? ' min' : ' мин');
+  const ep = parseInt(document.getElementById('epSlider').value);
+  document.getElementById('epVal').textContent = ep;
+  const episodes = selType === 'single' ? 1 : ep;
+
+  const base = baseRates[selType] * Math.max(0.5, dur) * episodes;
+  let extras = 0;
+  document.querySelectorAll('.option-check.checked').forEach(el => {
+    const price = parseInt(el.dataset.price) || 0;
+    extras += el.dataset.type === 'per-min' ? price * dur * episodes : price;
+  });
+
+  let total = base + extras, discount = 0;
+  if (selType === 'series') discount = 0.1;
+  if (selType === 'course') discount = 0.15;
+  if (discount > 0) total *= (1 - discount);
+
+  document.getElementById('resultPrice').textContent = fmt(Math.round(total / 100) * 100);
+  const discEl = document.getElementById('discountNote');
+  if (discount > 0) setText(discEl, 'Скидка ' + Math.round(discount * 100) + '% за пакет'); else discEl.textContent = '';
+}
+
+// ---------- форма ----------
+function showFormError(ru) {
+  const e = document.getElementById('formError');
+  e.style.display = 'block'; setText(e, ru);
+}
+async function sendForm() {
+  const v = id => document.getElementById(id).value.trim();
+  const name = v('f_name'), contact = v('f_contact'), subject = v('f_subject'),
+        forWho = document.getElementById('f_for').value, details = v('f_details');
+  document.getElementById('formError').style.display = 'none';
+  if (!name || !contact) { showFormError('Пожалуйста заполните имя и контакт'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  const done = (titleRu, textRu) => {
+    setText(document.getElementById('fsTitle'), titleRu);
+    setText(document.getElementById('fsText'), textRu);
+    document.getElementById('formBody').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  };
+  if (v('f_website')) { done('Заявка отправлена!', 'Мы свяжемся с вами в течение 5 минут'); return; } // антиспам-ловушка
+
+  const text = `🔔 НОВАЯ ЗАЯВКА с сайта!\n\n👤 Имя: ${name}\n📱 Контакт: ${contact}\n📚 Предмет: ${subject || 'не указан'}\n👥 Для кого: ${forWho}\n🌐 Язык сайта: ${lang}\n📝 Детали: ${details || 'не указаны'}`;
+
+  if (!FORM_ENDPOINT) {
+    // без бэкенда: открываем Telegram с готовым текстом (токен бота на сайте не нужен)
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+    window.open('https://t.me/' + TG_USER + '?text=' + encodeURIComponent(text), '_blank');
+    done('Почти готово!', 'Telegram открыт с готовым текстом — нажмите «Отправить». Текст также скопирован в буфер.');
+    return;
+  }
+
+  setText(btn, 'Отправляем...'); btn.disabled = true;
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, contact, subject, forWho, details, lang})
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error();
+    done('Заявка отправлена!', 'Мы свяжемся с вами в течение 5 минут');
+  } catch (e) {
+    showFormError('Ошибка отправки. Напишите нам напрямую в TG: @W_e_wal');
+    setText(btn, 'Отправить заявку →'); btn.disabled = false;
+  }
+}
+
+// ---------- скролл-анимация на главном экране ----------
+function initHeroScrub() {
+  const v = document.getElementById('heroVid');
+  const home = document.getElementById('page-home');
+  const modal = document.getElementById('modalOverlay');
+  if (!v || !home) return;
+  const SCRUB_PX = 220; // полпрокрута колесом мыши
+  let target = 0, current = 0, raf = 0, touchY = null;
+
+  function render() {
+    raf = 0;
+    current += (target - current) * 0.25;
+    if (Math.abs(target - current) < 0.001) current = target;
+    if (v.readyState >= 1 && v.duration) {
+      v.currentTime = Math.min(v.duration - 0.01, Math.max(0, current * v.duration));
+    }
+    if (current !== target) raf = requestAnimationFrame(render);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(render); }
+  function canScrub() {
+    return home.classList.contains('active') && !(modal && modal.classList.contains('open')) && window.scrollY <= 2;
+  }
+
+  window.addEventListener('wheel', e => {
+    if (!canScrub()) return;
+    if (e.deltaY > 0 && target < 1) {
+      e.preventDefault();
+      target = Math.min(1, target + e.deltaY / SCRUB_PX);
+      kick();
+    } else if (e.deltaY < 0 && target > 0) {
+      e.preventDefault();
+      target = Math.max(0, target + e.deltaY / SCRUB_PX);
+      kick();
+    }
+  }, {passive: false});
+
+  window.addEventListener('touchstart', e => {
+    touchY = e.touches && e.touches[0] ? e.touches[0].clientY : null;
+  }, {passive: true});
+  window.addEventListener('touchmove', e => {
+    if (touchY === null || !canScrub()) return;
+    const y = e.touches[0].clientY, dy = touchY - y;
+    touchY = y;
+    if ((dy > 0 && target < 1) || (dy < 0 && target > 0)) {
+      e.preventDefault();
+      target = Math.min(1, Math.max(0, target + dy / SCRUB_PX));
+      kick();
+    }
+  }, {passive: false});
+}
+
+// ---------- старт ----------
+(function init() {
+  const sl = load('vami_lang'), sc = load('vami_cur');
+  const nav = (navigator.language || 'ru').toLowerCase();
+  lang = sl || (/^(ru|be|uk|kk)/.test(nav) ? 'ru' : 'en');
+  if (sc === 'RUB' || sc === 'USD') { cur = sc; curChosen = true; } else cur = lang === 'en' ? 'USD' : 'RUB';
+  initPreviews(); initAppDemo(); initHeroScrub();
+  showPage(location.hash.slice(1) || 'home', true);
+  applyLang();
+})();
+
+</script>
+</body>
+</html>
